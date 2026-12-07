@@ -4,6 +4,7 @@ options <- jaspTools::analysisOptions("JAGS")
 options$initialValues <- list(list(levels = "Row 1", name = "Parameter", values = "theta"),
                               list(levels = "Row 1", name = "R Code", values = "..."))
 options$model <- list(columns = list(), model = "model{\n theta ~ dbeta(1, 1)\n k ~ dbinom(theta, n)\n mu ~ dnorm(0, 1)}",
+                      modelOriginal = "model{\n theta ~ dbeta(1, 1)\n k ~ dbinom(theta, n)\n mu ~ dnorm(0, 1)}",
                       parameters = c("theta", "k"))
 options$burnin <- 1
 options$chains <- 4
@@ -218,6 +219,7 @@ test_that("MCMC summary table shows parameters with a dot in their name", {
   # theta.x[1] and theta.x[2] get no data, so their posterior is their N(0, 1) prior.
   options <- jaspTools::analysisOptions("JAGS")
   options$model <- list(columns = list(), model = "model{\n pi.hat ~ dbeta(1, 1)\n k ~ dbinom(pi.hat, n)\n for (i in 1:2) {\n  theta.x[i] ~ dnorm(0, 1)\n }\n}",
+                        modelOriginal = "model{\n pi.hat ~ dbeta(1, 1)\n k ~ dbinom(pi.hat, n)\n for (i in 1:2) {\n  theta.x[i] ~ dnorm(0, 1)\n }\n}",
                         parameters = c("pi.hat", "theta.x"))
   options$initialValues <- list(list(levels = "Row 1", name = "Parameter", values = "pi.hat"),
                                 list(levels = "Row 1", name = "R Code", values = "..."))
@@ -259,6 +261,7 @@ test_that("MCMC summary table does not show a parameter whose name starts with t
   # pi and pi.hat are both monitored, but only pi is shown
   options <- jaspTools::analysisOptions("JAGS")
   options$model <- list(columns = list(), model = "model{\n pi ~ dbeta(1, 1)\n pi.hat ~ dbeta(2, 2)\n k ~ dbinom(pi, n)\n}",
+                        modelOriginal = "model{\n pi ~ dbeta(1, 1)\n pi.hat ~ dbeta(2, 2)\n k ~ dbinom(pi, n)\n}",
                         parameters = c("pi", "pi.hat"))
   options$initialValues <- list(list(levels = "Row 1", name = "Parameter", values = "pi"),
                                 list(levels = "Row 1", name = "R Code", values = "..."))
