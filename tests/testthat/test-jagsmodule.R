@@ -23,9 +23,6 @@ options$userData <- list(list(
   name = "R Code",
   values = c("70", "100")
 ))
-options$parameters <- c("\"theta\"", "\"mu\"")
-
-
 options(JASP_JAGS_UNITTEST_DATAFILE = "jags-test-model.rds")
 
 set.seed(1)

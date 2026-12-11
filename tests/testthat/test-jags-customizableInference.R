@@ -16,8 +16,6 @@ options$customInference <- list(list(ciLevel = 0.95, inferenceData = "contNormal
                                      inferenceCustomLow = "0", inferenceManual = TRUE,
                                      inferenceHdi = TRUE, inferenceHdiLevel = 0.95, mean = TRUE, mode = TRUE,
                                      median = TRUE, rhat = TRUE, sd = TRUE, shadeIntervalInPlot = TRUE))
-options$overlayGeomType <- "density"
-options$plotInterval <- "ci"
 options$deviance <- FALSE
 options$exportSamplesFile <- ""
 options$initialValues <- list(list(levels = c("Row 1", "Row 2"), name = "Parameter", values = c("tau",
@@ -119,8 +117,6 @@ options$customInference <- list(list(ciLevel = 0.95, inferenceData = "",
                                      inferenceCustomLow = "0", inferenceManual = FALSE,
                                      inferenceHdi = FALSE, inferenceHdiLevel = 0.95,
                                      mean = TRUE, mode = TRUE, median = TRUE, rhat = TRUE, sd = TRUE, shadeIntervalInPlot = TRUE))
-options$overlayGeomType <- "density"
-options$plotInterval <- "ci"
 options$deviance <- FALSE
 options$exportSamplesFile <- ""
 options$initialValues <- list(list(levels = c("Row 1", "Row 2", "Row 3", "Row 4", "Row 5",
