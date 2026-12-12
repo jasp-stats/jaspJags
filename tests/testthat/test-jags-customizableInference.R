@@ -35,12 +35,11 @@ set.seed(1)
 
 results <- runAnalysis("JAGS", "debug.csv", options)
 
-normalizeEffectiveSize <- function(row, expected) {
-  # Floating-point truncation can move these effective sample sizes by one draw.
+normalizeModel1EffectiveSize <- function(row, expected) {
+  # Floating-point estimates immediately below 6000 are truncated to 5999.
   actual <- row[["neff"]]
-  expect_true(is.numeric(actual) && length(actual) == 1L &&
-                actual %in% seq.int(expected - 1L, expected + 1L),
-              info = sprintf("Expected an effective sample size within one draw of %d.", expected))
+  expect_true(is.numeric(actual) && length(actual) == 1L && actual %in% c(5999L, 6000L),
+              info = "Expected an effective sample size of 5999 or 6000.")
   row[["neff"]] <- expected
   row
 }
@@ -48,8 +47,8 @@ normalizeEffectiveSize <- function(row, expected) {
 test_that("Model 1: Inference for mu table results match", {
   table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_customInferencemu"]][["collection"]][["mainContainer_customInferencemu_customTable"]][["data"]]
   if (length(table) >= 4L) {
-    table[[3L]] <- normalizeEffectiveSize(table[[3L]], 6000L)
-    table[[4L]] <- normalizeEffectiveSize(table[[4L]], 5999L)
+    table[[3L]] <- normalizeModel1EffectiveSize(table[[3L]], 6000L)
+    table[[4L]] <- normalizeModel1EffectiveSize(table[[4L]], 5999L)
   }
   jaspTools::expect_equal_tables(table,
                                  list(0.133602335511261, 0.138283372282693, 0.102259127567002, 0.251645058422332, 0.640660111794534,
@@ -78,8 +77,8 @@ test_that("Model 1: Stacked density plot matches", {
 
 test_that("Model 1: MCMC Summary table results match", {
   table <- results[["results"]][["mainContainer"]][["collection"]][["mainContainer_mainTable"]]
-  table[["data"]][[1L]] <- normalizeEffectiveSize(table[["data"]][[1L]], 6000L)
-  table[["data"]][[4L]] <- normalizeEffectiveSize(table[["data"]][[4L]], 5999L)
+  table[["data"]][[1L]] <- normalizeModel1EffectiveSize(table[["data"]][[1L]], 6000L)
+  table[["data"]][[4L]] <- normalizeModel1EffectiveSize(table[["data"]][[4L]], 5999L)
   jaspTools::expect_snapshot_table(table, "model-1-mcmc-summary")
 })
 
