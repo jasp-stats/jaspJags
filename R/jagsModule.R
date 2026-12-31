@@ -811,7 +811,7 @@ JAGSInternal <- function(jaspResults, dataset, options, state = NULL) {
     # TODO: sometimes a tab contains invalid options... in that case we skip it and show an error
     if (.JAGSinvalidCustomOptions(options[["customInference"]][[i]])) {
       jaspResults[["mainContainer"]][[containerKey]] <-
-        createJaspHtml(text = sprintf("options[[\"customInference\"]][[%d]] is invalid!", i), position = i + 1L)
+        createJaspHtml(text = gettextf("options[[\"customInference\"]][[%d]] is invalid!", i), position = i + 1L)
       next
     }
     container <- jaspResults[["mainContainer"]][[containerKey]]
@@ -1266,7 +1266,7 @@ JAGSInternal <- function(jaspResults, dataset, options, state = NULL) {
     overlayGeomOrLabs +
     ggplot2::geom_line() +
     ggplot2::scale_x_continuous(name = parameterName, breaks = xBreaks, limits = xLimits) +
-    ggplot2::scale_y_continuous(name = "Density",     breaks = yBreaks, limits = yLimits, labels = yLabels) +
+    ggplot2::scale_y_continuous(name = gettext("Density"),     breaks = yBreaks, limits = yLimits, labels = yLabels) +
     jaspGraphs::geom_rangeframe(sides = "b") +
     jaspGraphs::themeJaspRaw() +
     ggplot2::theme(
