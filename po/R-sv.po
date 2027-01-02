@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspJags 0.96.3.2\n"
 "POT-Creation-Date: 2026-12-26 03:42\n"
-"PO-Revision-Date: 2026-12-31 07:40+0000\n"
+"PO-Revision-Date: 2027-01-02 11:37+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspjags-r/"
@@ -161,7 +161,7 @@ msgid "Autocorrelation"
 msgstr "Autokorrelation"
 
 msgid "Lag"
-msgstr "Lagg"
+msgstr "Tidsförskjutning"
 
 msgid "At least two parameters need to be monitored and shown to make a bivariate scatter plot!"
 msgstr ""
@@ -198,13 +198,13 @@ msgstr ""
 "parametern (eller dess delmängd)."
 
 msgid "Statistic"
-msgstr "Statistika"
+msgstr "Teststatistika"
 
 msgid "Mode"
 msgstr "Typvärde"
 
 msgid "%s%% Credible Interval"
-msgstr "%s %% trovärdighetsintervall"
+msgstr "%s %% kredibilitetsintervall"
 
 msgid "%s%% HDI"
 msgstr "%s %% HDI"
